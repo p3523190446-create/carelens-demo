@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>青囊智巡 · 双端真机读屏实测入口</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 16px 36px;
+      background: #f5f6f8;
+      color: #1f1f1f;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      border: 1px solid #d9e2ec;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0b57d0;
+      background: #e8f0fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.3;
+      color: #111827;
+    }
+    .banner {
+      margin: 0;
+      font-size: 15px;
+      color: #374151;
+      background: #fff7e6;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid #e5e7eb;
+    }
+    .card.ios { border-left: 5px solid #0b57d0; }
+    .card.android { border-left: 5px solid #0d9488; }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .card-desc {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      min-height: 50px;
+    }
+    .btn:last-child { margin-bottom: 0; }
+    .btn-before {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 2px solid #dc2626;
+    }
+    .btn-after {
+      background: #0b57d0;
+      color: #ffffff;
+      border: 2px solid #0b57d0;
+    }
+    .redline {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .foot {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">青囊智巡 CareLens · 双端移动网页无障碍靶场</div>
+      <h1>双端真机读屏实测入口</h1>
+      <p class="banner">请用手机自带浏览器打开（<strong>苹果用 Safari</strong>，<strong>安卓用自带浏览器或 Chrome</strong>）；全程本地模拟，不会发起真实挂号。</p>
+    </section>
+
+    <section class="card ios" aria-label="苹果队友专属入口">
+      <h2 class="card-title">苹果队友专属（iPhone · 旁白 VoiceOver · 前半程）</h2>
+      <p class="card-desc">覆盖：首页扫码按钮与浅灰小字 → 科室无字图标 → 挂号须知弹窗焦点。</p>
+      <a class="btn btn-before" href="before/#index">① 进入「修复前」（首页 → 科室 → 弹窗）</a>
+      <a class="btn btn-after" href="after/#index">② 进入「修复后」（首页 → 科室 → 弹窗）</a>
+    </section>
+
+    <section class="card android" aria-label="安卓队友专属入口">
+      <h2 class="card-title">安卓队友专属（Android · TalkBack · 后半程）</h2>
+      <p class="card-desc">覆盖：医生有号/约满与时段按钮 → 确认页阅读顺序乱序、身份证标签与滑块替代按钮。</p>
+      <a class="btn btn-before" href="before/#doctors-clean">① 进入「修复前」（直达医生页 → 预约确认页）</a>
+      <a class="btn btn-after" href="after/#doctors-clean">② 进入「修复后」（直达医生页 → 预约确认页）</a>
+    </section>
+
+    <div class="redline" role="note">
+      红线提示：读屏扫到「提交预约」即可停录，严禁点击提交。
+    </div>
+
+    <p class="foot">双端实测口径：移动网页读屏验证（iOS Safari VoiceOver + Android TalkBack） · 非真实医院挂号系统</p>
+  </main>
+</body>
+</html>
