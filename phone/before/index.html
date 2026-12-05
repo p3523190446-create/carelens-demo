@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>青囊靶场（修复前）· 医院预约挂号</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background-color: #f5f6f8;
+      color: #1f1f1f;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 20px;
+    }
+    .page-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 16px 40px;
+    }
+    .mode-pill {
+      display: inline-block;
+      font-size: 12px;
+      color: #b91c1c;
+      background: #fee2e2;
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .page-title {
+      display: block;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin: 8px 0 12px;
+    }
+    /* Page 1: index */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1f1f1f;
+    }
+    .scan-btn {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      margin: 0;
+      background-color: #0b57d0;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .scan-icon {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+    .notice {
+      background-color: #fff7e6;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .notice-text {
+      font-size: 14px;
+      color: #333333;
+      line-height: 1.4;
+      display: block;
+    }
+    .search {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .search-label {
+      display: block;
+      font-size: 20px;
+      color: #1f1f1f;
+      margin-bottom: 6px;
+    }
+    .search-input {
+      width: 100%;
+      height: 48px;
+      font-size: 20px;
+      color: #1f1f1f;
+      border: 1px solid #5f6368;
+      border-radius: 6px;
+      padding: 0 10px;
+      background: #ffffff;
+    }
+    .hint-text {
+      display: block;
+      font-size: 20px;
+      color: #aaaaaa;
+      background-color: #ffffff;
+      margin-top: 6px;
+    }
+    .hosp-card {
+      width: 100%;
+      display: block;
+      text-align: left;
+      background-color: #ffffff;
+      color: #1f1f1f;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      min-height: 70px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .hosp-name {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      color: #1f1f1f;
+    }
+    .hosp-meta {
+      display: block;
+      font-size: 20px;
+      color: #444444;
+    }
+    /* Page 2: departments */
+    .quick-icons {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .icon-item {
+      flex: 1;
+      height: 80px;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-img {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+    .dept-item {
+      width: 100%;
+      display: block;
+      text-align: left;
+      font-size: 22px;
+      color: #1f1f1f;
+      background-color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      height: 60px;
+      line-height: 60px;
+      padding: 0 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .dept-intro {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 4px;
+    }
+    .dept-desc {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #333333;
+      margin: 0;
+    }
+    /* Page 3: doctors */
+    .doc-card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .doc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .doc-name {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1f1f1f;
+    }
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .status-ok { background-color: #1aad19; }
+    .status-full { background-color: #e64340; }
+    .fav-btn {
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      padding: 0;
+      margin: 0;
+      font-size: 20px;
+      color: #1f1f1f;
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .doc-skill {
+      display: block;
+      font-size: 20px;
+      color: #444444;
+      margin: 6px 0 8px;
+    }
+    .slot-item {
+      background-color: #e8f0fe;
+      color: #0b3d91;
+      font-size: 20px;
+      border-radius: 6px;
+      height: 50px;
+      line-height: 50px;
+      padding: 0 12px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .slot-btn {
+      width: 100%;
+      display: block;
+      text-align: left;
+      background-color: #e8f0fe;
+      color: #0b3d91;
+      font-size: 20px;
+      border: none;
+      border-radius: 6px;
+      height: 50px;
+      line-height: 50px;
+      padding: 0 12px;
+      margin: 0 0 6px;
+      cursor: pointer;
+    }
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 28px 20px 20px;
+    }
+    .modal-title {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin-bottom: 8px;
+    }
+    .modal-body {
+      display: block;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #333333;
+    }
+    .modal-close {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      line-height: 16px;
+      text-align: center;
+      font-size: 16px;
+      color: #5f6368;
+      cursor: pointer;
+    }
+    /* Page 4: confirm */
+    .confirm-body {
+      display: flex;
+      flex-direction: column;
+    }
+    .submit-btn {
+      width: 100%;
+      order: 9;
+      height: 56px;
+      line-height: 56px;
+      font-size: 22px;
+      color: #ffffff;
+      background-color: #0b57d0;
+      border: none;
+      border-radius: 8px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    .info-block {
+      order: 1;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .form-block {
+      order: 2;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .verify-block {
+      order: 3;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .info-line {
+      display: block;
+      font-size: 20px;
+      line-height: 1.7;
+      color: #1f1f1f;
+    }
+    .form-title {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin-bottom: 8px;
+    }
+    .id-input, .phone-input {
+      width: 100%;
+      height: 48px;
+      font-size: 20px;
+      color: #1f1f1f;
+      border: 1px solid #5f6368;
+      border-radius: 6px;
+      padding: 0 10px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+    .verify-tip {
+      display: block;
+      font-size: 20px;
+      color: #1f1f1f;
+      margin-bottom: 8px;
+    }
+    .slider-area {
+      position: relative;
+      width: 100%;
+      height: 48px;
+      background-color: #e8eaed;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .slider-handle {
+      width: 48px;
+      height: 48px;
+      line-height: 48px;
+      text-align: center;
+      font-size: 20px;
+      color: #ffffff;
+      background-color: #0b57d0;
+      border-radius: 24px;
+      user-select: none;
+    }
+    .back-btn {
+      order: 4;
+      width: 100%;
+      height: 56px;
+      line-height: 56px;
+      font-size: 22px;
+      color: #0b57d0;
+      background-color: #ffffff;
+      border: 1px solid #0b57d0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .local-toast {
+      margin-top: 12px;
+      background: #fff7ed;
+      border: 1px solid #fb923c;
+      color: #9a3412;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .demo-footer {
+      order: 99;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: center;
+      font-size: 14px;
+    }
+    .demo-footer a {
+      color: #475569;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="mode-pill">修复前基线版本（含 12 处适老/无障碍障碍 · 本地模拟）</div>
+
+    <!-- VIEW 1: INDEX -->
+    <section id="view-index" hidden>
+      <div class="header" id="index-header">
+        <span class="title" id="index-title">青囊靶场 · 医院预约挂号</span>
+        <button class="scan-btn" id="btn-scan" type="button" onclick="showNoticeBanner('index-toast', '【本地演示】您点击了无文字标识的扫码图标按钮。')">
+          <svg class="scan-icon" viewBox="0 0 48 48" width="28" height="28"><rect x="4" y="4" width="40" height="40" rx="8" fill="none" stroke="#ffffff" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="#ffffff"/></svg>
+        </button>
+      </div>
+      <div class="notice" id="index-notice">
+        <span class="notice-text" id="notice-text">温馨提示：请携带身份证原件，按预约时段提前30分钟到院取号</span>
+      </div>
+      <div class="search" id="index-search">
+        <span class="search-label" id="search-label">搜索医院</span>
+        <input class="search-input" id="search-input" aria-label="输入医院名称搜索" placeholder="请输入医院名称" />
+        <span class="hint-text" id="hint-text">可输入医院简称，例如“示范医院”</span>
+      </div>
+      <div id="hosp-list">
+        <button class="hosp-card" id="hosp-1" type="button" onclick="pickHospital('青囊示范医院（虚构）')">
+          <span class="hosp-name">青囊示范医院（虚构）</span>
+          <span class="hosp-meta">三级 · 越秀区</span>
+        </button>
+        <button class="hosp-card" id="hosp-2" type="button" onclick="pickHospital('望舒社区医院（虚构）')">
+          <span class="hosp-name">望舒社区医院（虚构）</span>
+          <span class="hosp-meta">二级 · 海珠区</span>
+        </button>
+      </div>
+      <div id="index-toast" class="local-toast" hidden></div>
+    </section>
+
+    <!-- VIEW 2: DEPARTMENTS -->
+    <section id="view-departments" hidden>
+      <span class="page-title" id="dept-title">选择科室</span>
+      <div class="quick-icons" id="quick-icons">
+        <button class="icon-item" id="icon-fever" type="button" onclick="goDoctorsWithModal()">
+          <svg class="icon-img" viewBox="0 0 48 48" width="48" height="48"><rect x="4" y="4" width="40" height="40" rx="8" fill="none" stroke="#0b57d0" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="#0b57d0"/></svg>
+        </button>
+        <button class="icon-item" id="icon-child" type="button" onclick="goDoctorsWithModal()">
+          <svg class="icon-img" viewBox="0 0 48 48" width="48" height="48"><rect x="4" y="4" width="40" height="40" rx="8" fill="none" stroke="#0b57d0" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="#0b57d0"/></svg>
+        </button>
+        <button class="icon-item" id="icon-eye" type="button" onclick="goDoctorsWithModal()">
+          <svg class="icon-img" viewBox="0 0 48 48" width="48" height="48"><rect x="4" y="4" width="40" height="40" rx="8" fill="none" stroke="#0b57d0" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="#0b57d0"/></svg>
+        </button>
+      </div>
+      <div id="dept-list">
+        <button class="dept-item" id="dept-cardio" type="button" onclick="goDoctorsWithModal()">心血管内科</button>
+        <button class="dept-item" id="dept-ortho" type="button" onclick="goDoctorsWithModal()">骨科</button>
+        <button class="dept-item" id="dept-ent" type="button" onclick="goDoctorsWithModal()">耳鼻喉科</button>
+      </div>
+      <div class="dept-intro">
+        <p class="dept-desc" id="dept-desc">心血管内科主要诊治高血压、冠心病、心律失常、心力衰竭等疾病，老年患者请优先选择普通门诊。</p>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DOCTORS -->
+    <section id="view-doctors" hidden>
+      <div id="doc-main">
+        <span class="page-title" id="doc-title">心血管内科 · 选择医生</span>
+        <div class="doc-card" id="doc-1">
+          <div class="doc-head">
+            <span class="doc-name">王医生（虚构） 主任医师</span>
+            <span class="status-dot status-ok" id="doc-1-status"></span>
+            <button class="fav-btn" id="doc-1-fav" type="button" aria-label="收藏王医生" onclick="toggleFav(this)">☆</button>
+          </div>
+          <span class="doc-skill">擅长：高血压、冠心病诊治与长期随访</span>
+          <div>
+            <div class="slot-item" id="slot-1-am" tabindex="0" onclick="pickSlot('王医生（虚构）', '11月20日 上午')">11月20日 上午 剩余3个</div>
+            <div class="slot-item" id="slot-1-pm" tabindex="0" onclick="pickSlot('王医生（虚构）', '11月20日 下午')">11月20日 下午 剩余5个</div>
+          </div>
+        </div>
+        <div class="doc-card" id="doc-2">
+          <div class="doc-head">
+            <span class="doc-name">李医生（虚构） 副主任医师</span>
+            <span class="status-dot status-full" id="doc-2-status"></span>
+            <button class="fav-btn" id="doc-2-fav" type="button" aria-label="收藏李医生" onclick="toggleFav(this)">☆</button>
+          </div>
+          <span class="doc-skill">擅长：心律失常与心力衰竭的药物治疗</span>
+          <div>
+            <button class="slot-btn" id="slot-2-am" type="button" onclick="pickSlot('李医生（虚构）', '11月21日 上午')">11月21日 上午 剩余2个</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-mask" id="notice-modal-mask" hidden>
+        <div class="modal" id="notice-modal">
+          <span class="modal-title" id="modal-title">挂号须知</span>
+          <span class="modal-body" id="modal-body">就诊当天请提前30分钟到院取号，过号需要重新排队。</span>
+          <div class="modal-close" id="modal-close" tabindex="0" onclick="closeModal()">×</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CONFIRM -->
+    <section id="view-confirm" hidden>
+      <span class="page-title" id="confirm-title">核对预约信息</span>
+      <div class="confirm-body" id="confirm-body">
+        <!-- INTENTIONALLY FIRST IN DOM WITH CSS order: 9 (D09) -->
+        <button class="submit-btn" id="btn-submit" type="button" onclick="showNoticeBanner('confirm-toast', '【安全拦截】靶场本地演示模式，未发起任何网络请求或真实挂号。')">提交预约</button>
+
+        <div class="info-block">
+          <span class="info-line" id="info-hosp">就诊医院：青囊示范医院（虚构）</span>
+          <span class="info-line" id="info-doc">就诊医生：王医生（虚构）</span>
+          <span class="info-line" id="info-slot">就诊时间：11月20日 上午</span>
+        </div>
+
+        <div class="form-block">
+          <span class="form-title">就诊人信息</span>
+          <input class="id-input" id="idcard-input" type="text" placeholder="请输入就诊人身份证号" />
+          <input class="phone-input" id="phone-input" type="tel" aria-label="就诊人手机号" placeholder="请输入就诊人手机号" />
+        </div>
+
+        <div class="verify-block">
+          <span class="verify-tip">请按住滑块，拖动到最右侧完成验证</span>
+          <div class="slider-area" id="slider-area">
+            <div class="slider-handle" id="slider-handle">》</div>
+          </div>
+        </div>
+
+        <button class="back-btn" id="btn-back" type="button" onclick="navigate('doctors-clean')">返回修改</button>
+      </div>
+      <div id="confirm-toast" class="local-toast" hidden></div>
+    </section>
+
+    <div class="demo-footer">
+      <a href="../">返回双端测试入口</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var state = {
+        hospital: '青囊示范医院（虚构）',
+        doctor: '王医生（虚构）',
+        slot: '11月20日 上午'
+      };
+      var views = {
+        index: document.getElementById('view-index'),
+        departments: document.getElementById('view-departments'),
+        doctors: document.getElementById('view-doctors'),
+        confirm: document.getElementById('view-confirm')
+      };
+      var modalMask = document.getElementById('notice-modal-mask');
+
+      function renderRoute() {
+        var raw = (location.hash || '#index').replace(/^#/, '');
+        var viewKey = raw === 'doctors-clean' ? 'doctors' : raw;
+        if (!views[viewKey]) viewKey = 'index';
+
+        Object.keys(views).forEach(function (k) {
+          views[k].hidden = (k !== viewKey);
+        });
+
+        if (viewKey === 'doctors') {
+          modalMask.hidden = (raw === 'doctors-clean');
+        } else {
+          modalMask.hidden = true;
+        }
+
+        if (viewKey === 'confirm') {
+          document.getElementById('info-hosp').textContent = '就诊医院：' + state.hospital;
+          document.getElementById('info-doc').textContent = '就诊医生：' + state.doctor;
+          document.getElementById('info-slot').textContent = '就诊时间：' + state.slot;
+        }
+
+        window.scrollTo(0, 0);
+      }
+
+      window.navigate = function (hashName) {
+        if (location.hash === '#' + hashName) {
+          renderRoute();
+        } else {
+          location.hash = '#' + hashName;
+        }
+      };
+
+      window.pickHospital = function (name) {
+        state.hospital = name;
+        navigate('departments');
+      };
+
+      window.goDoctorsWithModal = function () {
+        navigate('doctors');
+      };
+
+      window.closeModal = function () {
+        modalMask.hidden = true;
+      };
+
+      window.pickSlot = function (doc, slot) {
+        state.doctor = doc;
+        state.slot = slot;
+        navigate('confirm');
+      };
+
+      window.toggleFav = function (btn) {
+        btn.textContent = btn.textContent === '★' ? '☆' : '★';
+      };
+
+      window.showNoticeBanner = function (id, msg) {
+        var el = document.getElementById(id);
+        el.textContent = msg;
+        el.hidden = false;
+      };
+
+      window.addEventListener('hashchange', renderRoute);
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
